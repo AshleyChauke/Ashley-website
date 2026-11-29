@@ -52,7 +52,7 @@ h2{
 }
 
 .card{
-    width:300px;
+    width:320px;
     background:white;
     border-radius:10px;
     overflow:hidden;
@@ -61,16 +61,18 @@ h2{
 
 .card img{
     width:100%;
-    height:220px;
+    height:250px;
     object-fit:cover;
 }
 
 .card h3{
     padding:10px;
+    text-align:center;
 }
 
 .card p{
     padding:0 10px 10px;
+    text-align:center;
     font-weight:bold;
 }
 
@@ -123,6 +125,7 @@ input{
 
 #selectedItem{
     color:green;
+    text-align:center;
     margin-bottom:15px;
 }
 
@@ -148,44 +151,34 @@ footer{
 
 <section>
 
-<h2>🍔 KOTA MENU</h2>
+<h2>🍔 KOTA'S</h2>
 
 <div class="products">
 
 <div class="card">
-    <img src="kota.jpg" alt="Mini Kota">
 
-    <h3>Mini Kota</h3>
+<img src="kota.jpg" alt="Ngobeni's Kota">
 
-    <p>Price: R35</p>
+<h3>NGOBENI'S KOTA</h3>
 
-    <button onclick="selectProduct('Mini Kota - R35')">
-        Select
-    </button>
-</div>
+<p>Select Your Kota Size & Price</p>
 
-<div class="card">
-    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Cheese Kota">
+<button onclick="selectProduct('Kota - R27')">Kota - R27</button>
 
-    <h3>Cheese Kota</h3>
+<button onclick="selectProduct('Kota - R30')">Kota - R30</button>
 
-    <p>Price: R50</p>
+<button onclick="selectProduct('Kota - R35')">Kota - R35</button>
 
-    <button onclick="selectProduct('Cheese Kota - R50')">
-        Select
-    </button>
-</div>
+<button onclick="selectProduct('Kota - R45')">Kota - R45</button>
 
-<div class="card">
-    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500" alt="Special Kota">
+<button onclick="selectProduct('Kota - R50')">Kota - R50</button>
 
-    <h3>Special Kota</h3>
+<button onclick="selectProduct('Kota - R70')">Kota - R70</button>
 
-    <p>Price: R70</p>
+<button onclick="selectProduct('Kota - R80')">Kota - R80</button>
 
-    <button onclick="selectProduct('Special Kota - R70')">
-        Select
-    </button>
+<button onclick="selectProduct('Kota - R90')">Kota - R90</button>
+
 </div>
 
 </div>
@@ -201,39 +194,45 @@ footer{
 <div class="products">
 
 <div class="card">
-    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
 
-    <h3>Small Chips</h3>
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
 
-    <p>Price: R20</p>
+<h3>Small Chips</h3>
 
-    <button onclick="selectProduct('Small Chips - R20')">
-        Select
-    </button>
+<p>Price: R20</p>
+
+<button onclick="selectProduct('Small Chips - R20')">
+Select
+</button>
+
 </div>
 
 <div class="card">
-    <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
 
-    <h3>Medium Chips</h3>
+<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
 
-    <p>Price: R35</p>
+<h3>Medium Chips</h3>
 
-    <button onclick="selectProduct('Medium Chips - R35')">
-        Select
-    </button>
+<p>Price: R35</p>
+
+<button onclick="selectProduct('Medium Chips - R35')">
+Select
+</button>
+
 </div>
 
 <div class="card">
-    <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
 
-    <h3>Large Chips</h3>
+<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
 
-    <p>Price: R50</p>
+<h3>Large Chips</h3>
 
-    <button onclick="selectProduct('Large Chips - R50')">
-        Select
-    </button>
+<p>Price: R50</p>
+
+<button onclick="selectProduct('Large Chips - R50')">
+Select
+</button>
+
 </div>
 
 </div>
@@ -320,14 +319,14 @@ function placeOrder(){
     let ownerNumber = "27735631882";
 
     let message =
-    "🍔 NGOBENI'S KOTA & CHIPS ORDER%0A%0A" +
-    "Customer Name: " + customer + "%0A" +
-    "Order: " + selectedProduct + "%0A" +
-    "Location: " + location + "%0A%0A" +
+    "🍔 NGOBENI'S KOTA & CHIPS ORDER\n\n" +
+    "Customer Name: " + customer + "\n" +
+    "Order: " + selectedProduct + "\n" +
+    "Location: " + location + "\n\n" +
     "Please confirm my order.";
 
     let whatsappLink =
-    "https://wa.me/" + ownerNumber + "?text=" + message;
+    "https://wa.me/" + ownerNumber + "?text=" + encodeURIComponent(message);
 
     window.open(whatsappLink, "_blank");
 }
