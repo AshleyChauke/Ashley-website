@@ -299,52 +299,112 @@ placeholder="Enter Delivery Location">
 
 <script>
 
-let selectedProduct = "";
+// Store multiple selected products
+let selectedProducts = [];
 
-function selectProduct(product){
+// Select Product
+function selectProduct(product) {
 
-    selectedProduct = product;
+    selectedProducts.push(product);
 
-    document.getElementById("selectedItem").innerHTML =
-    "✅ Selected: " + product;
+    updateSelectedItems();
 
-    alert(product + " selected successfully!");
+    alert(product + " added successfully!");
 }
 
-function placeOrder(){
+// Update Display
+function updateSelectedItems() {
 
-    let customer =
-    document.getElementById("customerName").value;
+    let display = document.getElementById("selectedItem");
 
-    let location =
-    document.getElementById("location").value;
-
-    if(selectedProduct === ""){
-        alert("Please select a product first.");
+    if (selectedProducts.length === 0) {
+        display.innerHTML = "No Products Selected";
         return;
     }
 
-    if(customer === ""){
+    let items = "";
+
+    for (let i = 0; i < selectedProducts.length; i++) {
+        items += (i + 1) + ". " + selectedProducts[i] + "<br>";
+    }
+
+    display.innerHTML =
+        "✅ Selected Items:<br><br>" + items;
+}
+
+// Remove Last Item
+function removeLastItem() {
+
+    if (selectedProducts.length > 0) {
+        selectedProducts.pop();
+    }
+
+    updateSelectedItems();
+}
+
+// Clear Order
+function clearOrder() {
+
+    selectedProducts = [];
+
+    updateSelectedItems();
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("location").value = "";
+}
+
+// Place Order
+function placeOrder() {
+
+    let customer =
+        document.getElementById("customerName").value.trim();
+
+    let location =
+        document.getElementById("location").value.trim();
+
+    if (selectedProducts.length === 0) {
+        alert("Please select at least one product.");
+        return;
+    }
+
+    if (customer === "") {
         alert("Please enter your name.");
         return;
     }
 
-    if(location === ""){
+    if (location === "") {
         alert("Please enter your delivery location.");
         return;
     }
 
     let ownerNumber = "27735631882";
 
+    let orderList = "";
+
+    for (let i = 0; i < selectedProducts.length; i++) {
+
+        orderList +=
+            (i + 1) +
+            ". " +
+            selectedProducts[i] +
+            "\n";
+
+    }
+
     let message =
-    "🍔 NGOBENI'S KOTA & CHIPS ORDER\n\n" +
-    "Customer Name: " + customer + "\n" +
-    "Order: " + selectedProduct + "\n" +
-    "Location: " + location + "\n\n" +
-    "Please confirm my order.";
+        "🍔 NGOBENI'S KOTA & CHIPS ORDER\n\n" +
+        "Customer Name: " + customer + "\n\n" +
+        "Items Ordered:\n" +
+        orderList +
+        "\nDelivery Location: " +
+        location +
+        "\n\nPlease confirm my order.";
 
     let whatsappLink =
-    "https://wa.me/" + ownerNumber + "?text=" + encodeURIComponent(message);
+        "https://wa.me/" +
+        ownerNumber +
+        "?text=" +
+        encodeURIComponent(message);
 
     window.open(whatsappLink, "_blank");
 }
