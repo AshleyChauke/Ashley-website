@@ -1,54 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashley Web Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGOBENI'S KOTA</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #0078D7, #00C6FF);
-            color: white;
-            text-align: center;
-            padding-top: 100px;
-            margin: 0;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
 
-        h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-        }
+body{
+    background:#f4f4f4;
+}
 
-        p {
-            font-size: 1.3em;
-        }
+/* Header */
+header{
+    background:#ff6b00;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
 
-        .contact {
-            background: white;
-            color: #0078D7;
-            display: inline-block;
-            padding: 15px 25px;
-            border-radius: 10px;
-            margin-top: 20px;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-    </style>
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    font-size:1.2rem;
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+}
+
+.hero img{
+    width:100%;
+    max-height:450px;
+    object-fit:cover;
+}
+
+/* Menu */
+.menu{
+    padding:40px 20px;
+}
+
+.menu h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#ff6b00;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    width:300px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+}
+
+.card p{
+    padding:0 10px 10px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:green;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.card button:hover{
+    background:darkgreen;
+}
+
+/* Location */
+.location{
+    text-align:center;
+    padding:30px;
+}
+
+.location input{
+    padding:12px;
+    width:300px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.location button{
+    padding:12px 20px;
+    background:#ff6b00;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* Order Summary */
+.summary{
+    text-align:center;
+    padding:30px;
+    background:white;
+    margin:20px;
+    border-radius:10px;
+}
+
+.summary h2{
+    color:#ff6b00;
+}
+
+/* Video */
+.video{
+    text-align:center;
+    padding:40px;
+}
+
+.video iframe{
+    width:90%;
+    max-width:800px;
+    height:450px;
+}
+
+/* Footer */
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
 </head>
+
 <body>
 
-    <script>
-        alert("Need a professional website? Contact Ashley Web Developer on 073 563 1882!");
-    </script>
+<header>
+    <h1>🍔 NGOBENI'S KOTA</h1>
+    <p>The Home of Delicious Kotas</p>
+</header>
 
-    <h1>💻 Ashley Web Developer</h1>
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200" alt="Kota">
+</section>
 
-    <p>I create modern, professional and responsive websites for businesses and individuals.</p>
+<section class="menu">
+    <h2>Choose Your Kota</h2>
 
-    <div class="contact">
-        📞 Call / WhatsApp: 073 563 1882
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600">
+            <h3>Mini Kota</h3>
+            <p>R35</p>
+            <button onclick="selectKota('Mini Kota - R35')">
+                Select
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600">
+            <h3>Cheese Kota</h3>
+            <p>R50</p>
+            <button onclick="selectKota('Cheese Kota - R50')">
+                Select
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600">
+            <h3>Special Kota</h3>
+            <p>R70</p>
+            <button onclick="selectKota('Special Kota - R70')">
+                Select
+            </button>
+        </div>
+
     </div>
+</section>
+
+<section class="location">
+    <h2>Delivery Location</h2>
+    <br>
+
+    <input
+        type="text"
+        id="location"
+        placeholder="Enter Your Address"
+    >
+
+    <button onclick="saveLocation()">
+        Save Location
+    </button>
+</section>
+
+<section class="summary">
+    <h2>Your Order</h2>
+    <br>
+
+    <p id="selectedKota">No Kota Selected</p>
+    <p id="savedLocation">Location Not Added</p>
+</section>
+
+<section class="video">
+    <h2>Watch Our Kota Preparation</h2>
+    <br>
+
+    <iframe
+    src="https://www.youtube.com/embed/M7lc1UVf-VE"
+    allowfullscreen>
+    </iframe>
+</section>
+
+<footer>
+    <h2>NGOBENI'S KOTA</h2>
+    <br>
+    <p>📞 Call/WhatsApp: 073 563 1882</p>
+    <p>Fresh • Tasty • Affordable</p>
+</footer>
+
+<script>
+
+let selectedOrder = "";
+
+function selectKota(kota){
+    selectedOrder = kota;
+
+    document.getElementById("selectedKota").innerHTML =
+    "🍔 Selected: " + kota;
+
+    alert("You selected " + kota);
+}
+
+function saveLocation(){
+
+    let location =
+    document.getElementById("location").value;
+
+    if(location === ""){
+        alert("Please enter your location.");
+        return;
+    }
+
+    document.getElementById("savedLocation").innerHTML =
+    "📍 Location: " + location;
+
+    alert("Location saved successfully!");
+}
+
+</script>
 
 </body>
 </html>
