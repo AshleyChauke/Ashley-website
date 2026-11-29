@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGOBENI'S KOTA & CHIPS</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+header{
+    background:#ff6600;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+section{
+    padding:30px;
+}
+
+h2{
+    text-align:center;
+    color:#ff6600;
+    margin-bottom:20px;
+}
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    width:320px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+    text-align:center;
+}
+
+.card p{
+    padding:0 10px 10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.card button:hover{
+    background:darkgreen;
+}
+
+.order-box{
+    background:white;
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.place-order{
+    background:#ff6600;
+    color:white;
+    border:none;
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.place-order:hover{
+    background:#e65c00;
+}
+
+#selectedItem{
+    color:green;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 NGOBENI'S KOTA & CHIPS</h1>
+    <p>Fresh • Delicious • Affordable</p>
+</header>
+
+<!-- KOTA MENU -->
+
+<section>
+
+<h2>🍔 KOTA'S</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="kota.jpg" >
+
+<h3>NGOBENI'S KOTA</h3>
+
+<p>Select Your Kota Size & Price</p>
+
+<button onclick="selectProduct('Kota - R27')">Kota - R27</button>
+
+<button onclick="selectProduct('Kota - R30')">Kota - R30</button>
+
+<button onclick="selectProduct('Kota - R35')">Kota - R35</button>
+
+<button onclick="selectProduct('Kota - R45')">Kota - R45</button>
+
+<button onclick="selectProduct('Kota - R50')">Kota - R50</button>
+
+<button onclick="selectProduct('Kota - R70')">Kota - R70</button>
+
+<button onclick="selectProduct('Kota - R80')">Kota - R80</button>
+
+<button onclick="selectProduct('Kota - R90')">Kota - R90</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CHIPS MENU -->
+
+<section>
+
+<h2>🍟 CHIPS MENU</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
+
+<h3>Small Chips</h3>
+
+<p>Price: R20</p>
+
+<button onclick="selectProduct('Small Chips - R20')">
+Select
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
+
+<h3>Medium Chips</h3>
+
+<p>Price: R35</p>
+
+<button onclick="selectProduct('Medium Chips - R35')">
+Select
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
+
+<h3>Large Chips</h3>
+
+<p>Price: R50</p>
+
+<button onclick="selectProduct('Large Chips - R50')">
+Select
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ORDER FORM -->
+
+<section>
+
+<h2>📋 Place Your Order</h2>
+
+<div class="order-box">
+
+<h3 id="selectedItem">
+No Product Selected
+</h3>
+
+<input
+type="text"
+id="customerName"
+placeholder="Enter Your Name">
+
+<input
+type="text"
+id="location"
+placeholder="Enter Delivery Location">
+
+<button class="place-order" onclick="placeOrder()">
+📲 Order on WhatsApp
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>NGOBENI'S KOTA & CHIPS</h2>
+
+<p>📞 Call / WhatsApp: 073 563 1882</p>
+
+<p>Thank You For Your Support ❤️</p>
+
+</footer>
+
+<script>
+
+let selectedProduct = "";
+
+function selectProduct(product){
+
+    selectedProduct = product;
+
+    document.getElementById("selectedItem").innerHTML =
+    "✅ Selected: " + product;
+
+    alert(product + " selected successfully!");
+}
+
+function placeOrder(){
+
+    let customer =
+    document.getElementById("customerName").value;
+
+    let location =
+    document.getElementById("location").value;
+
+    if(selectedProduct === ""){
+        alert("Please select a product first.");
+        return;
+    }
+
+    if(customer === ""){
+        alert("Please enter your name.");
+        return;
+    }
+
+    if(location === ""){
+        alert("Please enter your delivery location.");
+        return;
+    }
+
+    let ownerNumber = "27735631882";
+
+    let message =
+    "🍔 NGOBENI'S KOTA & CHIPS ORDER\n\n" +
+    "Customer Name: " + customer + "\n" +
+    "Order: " + selectedProduct + "\n" +
+    "Location: " + location + "\n\n" +
+    "Please confirm my order.";
+
+    let whatsappLink =
+    "https://wa.me/" + ownerNumber + "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappLink, "_blank");
+}
+
+</script>
+
+</body>
+</html>
