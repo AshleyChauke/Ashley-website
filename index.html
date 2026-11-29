@@ -95,6 +95,8 @@ input{
     padding:10px;
     margin-top:10px;
     margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:5px;
 }
 
 .place-order{
@@ -105,20 +107,11 @@ input{
     border:none;
     cursor:pointer;
     font-size:16px;
+    border-radius:5px;
 }
 
 .place-order:hover{
-    background:#e55b00;
-}
-
-.video{
-    text-align:center;
-}
-
-.video iframe{
-    width:90%;
-    max-width:800px;
-    height:450px;
+    background:#e65c00;
 }
 
 footer{
@@ -137,7 +130,7 @@ footer{
     <p>Fresh • Delicious • Affordable</p>
 </header>
 
-<!-- KOTA SECTION -->
+<!-- KOTA MENU -->
 <section>
 
 <h2>🍔 KOTA MENU</h2>
@@ -145,37 +138,31 @@ footer{
 <div class="products">
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+<img src="C:\Users\ashle\Downloads\kota.jpg=500" alt="Mini Kota">
 <h3>Mini Kota</h3>
 <p>Price: R35</p>
-<button onclick="selectProduct('Mini Kota - R35')">
-Select
-</button>
+<button onclick="selectProduct('Mini Kota - R35')">Select</button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Cheese Kota">
 <h3>Cheese Kota</h3>
 <p>Price: R50</p>
-<button onclick="selectProduct('Cheese Kota - R50')">
-Select
-</button>
+<button onclick="selectProduct('Cheese Kota - R50')">Select</button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500">
+<img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500" alt="Special Kota">
 <h3>Special Kota</h3>
 <p>Price: R70</p>
-<button onclick="selectProduct('Special Kota - R70')">
-Select
-</button>
+<button onclick="selectProduct('Special Kota - R70')">Select</button>
 </div>
 
 </div>
 
 </section>
 
-<!-- CHIPS SECTION -->
+<!-- CHIPS MENU -->
 <section>
 
 <h2>🍟 CHIPS MENU</h2>
@@ -183,30 +170,24 @@ Select
 <div class="products">
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
 <h3>Small Chips</h3>
 <p>Price: R20</p>
-<button onclick="selectProduct('Small Chips - R20')">
-Select
-</button>
+<button onclick="selectProduct('Small Chips - R20')">Select</button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500">
+<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
 <h3>Medium Chips</h3>
 <p>Price: R35</p>
-<button onclick="selectProduct('Medium Chips - R35')">
-Select
-</button>
+<button onclick="selectProduct('Medium Chips - R35')">Select</button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500">
+<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
 <h3>Large Chips</h3>
 <p>Price: R50</p>
-<button onclick="selectProduct('Large Chips - R50')">
-Select
-</button>
+<button onclick="selectProduct('Large Chips - R50')">Select</button>
 </div>
 
 </div>
@@ -232,38 +213,20 @@ placeholder="Enter Your Name">
 <input
 type="text"
 id="location"
-placeholder="Enter Delivery Location">
+placeholder="Enter Delivery Address">
 
 <button class="place-order" onclick="placeOrder()">
-
-📲 Place WhatsApp Order
-
+📲 Order on WhatsApp
 </button>
 
 </div>
 
 </section>
 
-<!-- VIDEO SECTION -->
-<section class="video">
-
-<h2>🎥 How We Make Our Kotas</h2>
-
-<iframe
-src="https://www.youtube.com/embed/M7lc1UVf-VE"
-allowfullscreen>
-</iframe>
-
-</section>
-
 <footer>
-
 <h2>NGOBENI'S KOTA & CHIPS</h2>
-
-<p>📞 Call/WhatsApp: 073 563 1882</p>
-
-<p>Open Daily</p>
-
+<p>📞 WhatsApp / Call: 073 563 1882</p>
+<p>Thank you for supporting local business.</p>
 </footer>
 
 <script>
@@ -272,55 +235,50 @@ let selectedProduct = "";
 
 function selectProduct(product){
 
-selectedProduct = product;
+    selectedProduct = product;
 
-document.getElementById("selectedItem").innerHTML =
-"Selected: " + product;
+    document.getElementById("selectedItem").innerHTML =
+    "✅ Selected: " + product;
 
-alert(product + " selected!");
-
+    alert(product + " selected.");
 }
 
 function placeOrder(){
 
-let customer =
-document.getElementById("customerName").value;
+    let customer =
+    document.getElementById("customerName").value;
 
-let location =
-document.getElementById("location").value;
+    let location =
+    document.getElementById("location").value;
 
-if(selectedProduct === ""){
-alert("Please select a product.");
-return;
-}
+    if(selectedProduct === ""){
+        alert("Please select a product.");
+        return;
+    }
 
-if(customer === ""){
-alert("Please enter your name.");
-return;
-}
+    if(customer === ""){
+        alert("Please enter your name.");
+        return;
+    }
 
-if(location === ""){
-alert("Please enter your location.");
-return;
-}
+    if(location === ""){
+        alert("Please enter your delivery address.");
+        return;
+    }
 
-let ownerNumber = "27735631882";
+    let ownerNumber = "27735631882";
 
-let message =
-"🍔 NGOBENI'S KOTA & CHIPS ORDER%0A%0A" +
-"Customer: " + customer + "%0A" +
-"Product: " + selectedProduct + "%0A" +
-"Location: " + location + "%0A%0A" +
-"Please confirm my order.";
+    let message =
+    "🍔 NGOBENI'S KOTA & CHIPS ORDER%0A%0A" +
+    "Customer: " + customer + "%0A" +
+    "Order: " + selectedProduct + "%0A" +
+    "Delivery Address: " + location + "%0A%0A" +
+    "Please confirm my order.";
 
-let whatsappLink =
-"https://wa.me/" +
-ownerNumber +
-"?text=" +
-message;
+    let whatsappLink =
+    "https://wa.me/" + ownerNumber + "?text=" + message;
 
-window.open(whatsappLink, "_blank");
-
+    window.open(whatsappLink, "_blank");
 }
 
 </script>
