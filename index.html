@@ -6,6 +6,7 @@
 <title>NGOBENI'S KOTA & CHIPS</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
@@ -21,11 +22,16 @@ header{
     background:#ff6600;
     color:white;
     text-align:center;
-    padding:20px;
+    padding:25px;
 }
 
 header h1{
     font-size:3rem;
+}
+
+header p{
+    font-size:1.2rem;
+    margin-top:10px;
 }
 
 section{
@@ -46,8 +52,8 @@ h2{
 }
 
 .card{
-    background:white;
     width:300px;
+    background:white;
     border-radius:10px;
     overflow:hidden;
     box-shadow:0 0 10px rgba(0,0,0,0.2);
@@ -55,7 +61,7 @@ h2{
 
 .card img{
     width:100%;
-    height:200px;
+    height:220px;
     object-fit:cover;
 }
 
@@ -65,6 +71,7 @@ h2{
 
 .card p{
     padding:0 10px 10px;
+    font-weight:bold;
 }
 
 .card button{
@@ -87,31 +94,36 @@ h2{
     margin:auto;
     padding:20px;
     border-radius:10px;
-    box-shadow:0 0 8px rgba(0,0,0,0.1);
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
 }
 
 input{
     width:100%;
-    padding:10px;
+    padding:12px;
     margin-top:10px;
     margin-bottom:15px;
-    border:1px solid #ddd;
+    border:1px solid #ccc;
     border-radius:5px;
 }
 
 .place-order{
     background:#ff6600;
     color:white;
-    padding:12px;
-    width:100%;
     border:none;
-    cursor:pointer;
-    font-size:16px;
+    width:100%;
+    padding:15px;
+    font-size:18px;
     border-radius:5px;
+    cursor:pointer;
 }
 
 .place-order:hover{
     background:#e65c00;
+}
+
+#selectedItem{
+    color:green;
+    margin-bottom:15px;
 }
 
 footer{
@@ -119,7 +131,9 @@ footer{
     color:white;
     text-align:center;
     padding:20px;
+    margin-top:30px;
 }
+
 </style>
 </head>
 
@@ -131,6 +145,7 @@ footer{
 </header>
 
 <!-- KOTA MENU -->
+
 <section>
 
 <h2>🍔 KOTA MENU</h2>
@@ -138,24 +153,39 @@ footer{
 <div class="products">
 
 <div class="card">
-<img src="C:\Users\ashle\Downloads\kota.jpg?w=500" alt="Mini Kota">
-<h3>Mini Kota</h3>
-<p>Price: R35</p>
-<button onclick="selectProduct('Mini Kota - R35')">Select</button>
+    <img src="kota.jpg" alt="Mini Kota">
+
+    <h3>Mini Kota</h3>
+
+    <p>Price: R35</p>
+
+    <button onclick="selectProduct('Mini Kota - R35')">
+        Select
+    </button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Cheese Kota">
-<h3>Cheese Kota</h3>
-<p>Price: R50</p>
-<button onclick="selectProduct('Cheese Kota - R50')">Select</button>
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Cheese Kota">
+
+    <h3>Cheese Kota</h3>
+
+    <p>Price: R50</p>
+
+    <button onclick="selectProduct('Cheese Kota - R50')">
+        Select
+    </button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500" alt="Special Kota">
-<h3>Special Kota</h3>
-<p>Price: R70</p>
-<button onclick="selectProduct('Special Kota - R70')">Select</button>
+    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500" alt="Special Kota">
+
+    <h3>Special Kota</h3>
+
+    <p>Price: R70</p>
+
+    <button onclick="selectProduct('Special Kota - R70')">
+        Select
+    </button>
 </div>
 
 </div>
@@ -163,6 +193,7 @@ footer{
 </section>
 
 <!-- CHIPS MENU -->
+
 <section>
 
 <h2>🍟 CHIPS MENU</h2>
@@ -170,31 +201,47 @@ footer{
 <div class="products">
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
-<h3>Small Chips</h3>
-<p>Price: R20</p>
-<button onclick="selectProduct('Small Chips - R20')">Select</button>
+    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Small Chips">
+
+    <h3>Small Chips</h3>
+
+    <p>Price: R20</p>
+
+    <button onclick="selectProduct('Small Chips - R20')">
+        Select
+    </button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
-<h3>Medium Chips</h3>
-<p>Price: R35</p>
-<button onclick="selectProduct('Medium Chips - R35')">Select</button>
+    <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500" alt="Medium Chips">
+
+    <h3>Medium Chips</h3>
+
+    <p>Price: R35</p>
+
+    <button onclick="selectProduct('Medium Chips - R35')">
+        Select
+    </button>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
-<h3>Large Chips</h3>
-<p>Price: R50</p>
-<button onclick="selectProduct('Large Chips - R50')">Select</button>
+    <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500" alt="Large Chips">
+
+    <h3>Large Chips</h3>
+
+    <p>Price: R50</p>
+
+    <button onclick="selectProduct('Large Chips - R50')">
+        Select
+    </button>
 </div>
 
 </div>
 
 </section>
 
-<!-- ORDER SECTION -->
+<!-- ORDER FORM -->
+
 <section>
 
 <h2>📋 Place Your Order</h2>
@@ -213,7 +260,7 @@ placeholder="Enter Your Name">
 <input
 type="text"
 id="location"
-placeholder="Enter Delivery Address">
+placeholder="Enter Delivery Location">
 
 <button class="place-order" onclick="placeOrder()">
 📲 Order on WhatsApp
@@ -224,9 +271,13 @@ placeholder="Enter Delivery Address">
 </section>
 
 <footer>
+
 <h2>NGOBENI'S KOTA & CHIPS</h2>
-<p>📞 WhatsApp / Call: 073 563 1882</p>
-<p>Thank you for supporting local business.</p>
+
+<p>📞 Call / WhatsApp: 073 563 1882</p>
+
+<p>Thank You For Your Support ❤️</p>
+
 </footer>
 
 <script>
@@ -240,7 +291,7 @@ function selectProduct(product){
     document.getElementById("selectedItem").innerHTML =
     "✅ Selected: " + product;
 
-    alert(product + " selected.");
+    alert(product + " selected successfully!");
 }
 
 function placeOrder(){
@@ -252,7 +303,7 @@ function placeOrder(){
     document.getElementById("location").value;
 
     if(selectedProduct === ""){
-        alert("Please select a product.");
+        alert("Please select a product first.");
         return;
     }
 
@@ -262,7 +313,7 @@ function placeOrder(){
     }
 
     if(location === ""){
-        alert("Please enter your delivery address.");
+        alert("Please enter your delivery location.");
         return;
     }
 
@@ -270,9 +321,9 @@ function placeOrder(){
 
     let message =
     "🍔 NGOBENI'S KOTA & CHIPS ORDER%0A%0A" +
-    "Customer: " + customer + "%0A" +
+    "Customer Name: " + customer + "%0A" +
     "Order: " + selectedProduct + "%0A" +
-    "Delivery Address: " + location + "%0A%0A" +
+    "Location: " + location + "%0A%0A" +
     "Please confirm my order.";
 
     let whatsappLink =
